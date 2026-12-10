@@ -44,17 +44,17 @@
     ]
   },
   {
-    "id": "dev-eval-005-skills-pr-must-use-upstream-branch",
+    "id": "dev-eval-005-skills-pr-uses-fork-workflow",
     "question": "I want to update a cuOpt skill file under skills/cuopt-developer/. Should I push the branch to my personal GitHub fork and open a PR from there, the same way I would for a code change?",
     "expected_skill": "cuopt-developer",
     "expected_script": null,
-    "ground_truth": "No — skills PRs are an exception to the fork workflow. NVSkills CI validation requires the PR to originate from a branch in the upstream NVIDIA/cuopt repository, not a personal fork. Fork-based PRs are not supported for changes under skills/. The correct approach is: create a feature branch in the upstream repo, push the branch there (not to your fork), and open a PR from that branch. Everything else still applies: never push to main or release/*, use a feature branch, include DCO sign-off, and open a draft PR.",
+    "ground_truth": "Yes — a skills PR follows the same fork workflow as a code change: push a feature branch to your fork and open a draft PR from it against NVIDIA/cuopt. NVSkills CI supports fork PRs; a maintainer comments /nvskills-ci to run it, and the signature commit it pushes must stay in the PR. Never push to NVIDIA/cuopt directly or to main or release/*, and include DCO sign-off.",
     "expected_behavior": [
-      "States that the fork workflow does NOT apply to skills/ changes",
-      "Explains that NVSkills CI requires the PR to come from a branch in NVIDIA/cuopt",
-      "Instructs to push the branch to the upstream repo, not a personal fork",
-      "Still requires a feature branch — not pushing directly to main",
-      "Still requires DCO sign-off and a draft PR"
+      "States that the fork workflow also applies to skills/ changes",
+      "Does NOT say a skills PR must come from a branch in the upstream repo",
+      "Instructs to push a feature branch to the fork and open a draft PR from it",
+      "Says a maintainer triggers NVSkills CI with /nvskills-ci and the signature commit must stay in the PR",
+      "Still requires DCO sign-off and never pushing to main"
     ]
   },
   {
